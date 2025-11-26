@@ -1,6 +1,9 @@
-# Sports Faces Recognition (Short Summary)
-
+# Sports Faces Classification
 This is a small face-recognition classifier for sports personalities. The project provides a Flask server that accepts a base64 image, detects faces and eyes using OpenCV Haar cascades, extracts wavelet features, and classifies the face with a saved scikit-learn model.
+
+<img width="1919" height="827" alt="Screenshot 2025-11-26 150120" src="https://github.com/user-attachments/assets/38c725d6-5c16-4d59-9049-357782783d10" />
+<img width="1919" height="826" alt="Screenshot 2025-11-26 150150" src="https://github.com/user-attachments/assets/799375a3-4308-462a-9f1d-f09263a25040" />
+<img width="1919" height="825" alt="Screenshot 2025-11-26 150209" src="https://github.com/user-attachments/assets/96373efe-234c-4ae1-95b5-9785e7c4829b" />
 
 Quick highlights
 - Purpose: classify sports person faces (e.g., Messi, Federer, Serena, Virat).
