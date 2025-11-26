@@ -1,0 +1,262 @@
+/* Base */
+body {
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.page-wrapper {
+    transition: color 0.3s ease;
+}
+
+/* THEME COLORS USING data-theme ON BODY */
+
+body[data-theme="dark"] {
+    background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #000 100%);
+    color: #e5e7eb;
+}
+
+body[data-theme="light"] {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+/* NAVBAR */
+
+.main-navbar {
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    border-bottom: 1px solid transparent;
+}
+
+body[data-theme="dark"] .main-navbar {
+    background-color: #020617;
+    border-color: #1f2937;
+    color: #f9fafb;
+}
+
+body[data-theme="light"] .main-navbar {
+    background-color: #ffffff;
+    border-color: #e5e7eb;
+    color: #111827;
+}
+
+.main-navbar .navbar-brand {
+    font-size: 1.25rem;
+}
+
+/* Navbar Text Theme Adjustments */
+body[data-theme="dark"] .navbar-brand {
+    color: #ffffff !important;
+}
+
+body[data-theme="light"] .navbar-brand {
+    color: #111827 !important;
+}
+
+
+/* THEME TOGGLE BUTTON */
+
+#themeToggle {
+    font-size: 0.8rem;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+body[data-theme="dark"] #themeToggle {
+    color: #e5e7eb;
+    background-color: transparent;
+    border: 1px solid #4b5563;
+}
+
+body[data-theme="dark"] #themeToggle:hover {
+    background-color: #111827;
+}
+
+body[data-theme="light"] #themeToggle {
+    color: #111827;
+    background-color: #f9fafb;
+    border: 1px solid #d1d5db;
+}
+
+body[data-theme="light"] #themeToggle:hover {
+    background-color: #e5e7eb;
+}
+
+/* PLAYER CARDS */
+
+.card-wrapper {
+    margin-top: 1rem;
+}
+
+.profile-card {
+    padding: 18px 14px 16px;
+    border-radius: 16px;
+    transition: 0.3s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.22);
+}
+
+.profile-card img {
+    width: 100%;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.profile-card p {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Card theme mapping */
+body[data-theme="dark"] .profile-card {
+    background: #020617;
+    color: #e5e7eb;
+    border-color: rgba(148, 163, 184, 0.3);
+}
+
+body[data-theme="dark"] .profile-card:hover {
+    transform: translateY(-8px);
+    border-color: #0d6efd;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.9);
+}
+
+body[data-theme="light"] .profile-card {
+    background: #ffffff;
+    color: #111827;
+    border-color: #e5e7eb;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+body[data-theme="light"] .profile-card:hover {
+    transform: translateY(-8px);
+    border-color: #2563eb;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+}
+
+/* DROPZONE UPLOAD BOX */
+
+.modern-dropzone {
+    border: 2px dashed #6b7280;
+    border-radius: 14px;
+    padding: 28px 18px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+body[data-theme="dark"] .modern-dropzone {
+    background: rgba(15, 23, 42, 0.85);
+}
+
+body[data-theme="light"] .modern-dropzone {
+    background: #ffffff;
+}
+
+.modern-dropzone:hover {
+    border-color: #0d6efd;
+    transform: translateY(-3px);
+}
+
+.modern-dropzone .note {
+    opacity: 0.9;
+}
+
+/* ERROR ALERT */
+
+#error {
+    font-size: 0.95rem;
+}
+
+/* RESULT CARD IMAGE INSIDE RESULT HOLDER */
+
+#resultHolder .profile-card {
+    max-width: 220px;
+    margin: 0 auto;
+}
+
+/* TABLE STYLING */
+
+#classTable {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+/* Header */
+#classTable thead tr th {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Cells */
+#classTable tbody tr td {
+    font-size: 0.9rem;
+}
+
+/* Theme colors */
+body[data-theme="dark"] #classTable thead {
+    background: #111827;
+    color: #e5e7eb;
+}
+
+body[data-theme="light"] #classTable thead {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+body[data-theme="dark"] #classTable tbody tr {
+    background-color: #020617;
+    color: #e5e7eb;
+}
+
+body[data-theme="light"] #classTable tbody tr {
+    background-color: #ffffff;
+    color: #111827;
+}
+
+/* Hover */
+body[data-theme="dark"] #classTable tbody tr:hover {
+    background-color: #030712;
+}
+
+body[data-theme="light"] #classTable tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* ========== Smooth theme fade on body ========== */
+body.theme-fade {
+    animation: themeFade 0.35s ease-out;
+}
+
+@keyframes themeFade {
+    from {
+        opacity: 0.75;
+        filter: blur(1px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* ========== Toggle button icon animation ========== */
+#themeToggle .icon {
+    display: inline-block;
+    transition: transform 0.35s ease;
+}
+
+/* class added temporarily from JS on toggle */
+#themeToggle.icon-spin .icon {
+    transform: rotate(180deg) scale(1.15);
+}
+
+/* optional: smoother label look */
+#themeToggle .label {
+    margin-left: 4px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    font-size: 0.8rem;
+}

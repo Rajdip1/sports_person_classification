@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Person Classifier</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./dropzone.min.css">
+    <link rel="stylesheet" href="./app.css">
+</head>
+
+<!-- default theme = dark -->
+<body data-theme="dark">
+
+    <!-- NAVBAR -->
+    <nav class="navbar shadow-sm main-navbar">
+        <div class="container d-flex align-items-center justify-content-between">
+            <h3 class="navbar-brand m-0 fw-semibold">
+                🏅 Sports Person Classifier
+            </h3>
+
+            <button id="themeToggle" class="btn btn-sm rounded-pill px-3">
+                ☀️ Light mode
+            </button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper container py-5">
+
+        <!-- PLAYER CARDS -->
+        <div class="row g-4 justify-content-center text-center">
+
+            <div class="col-md-2 card-wrapper" data-player="lionel_messi">
+                <div class="profile-card">
+                    <img src="./images/messi.jpeg" alt="">
+                    <p>Lionel Messi</p>
+                </div>
+            </div>
+
+            <div class="col-md-2 card-wrapper" data-player="maria_sharapova">
+                <div class="profile-card">
+                    <img src="./images/sharapova.jpeg" alt="">
+                    <p>Maria Sharapova</p>
+                </div>
+            </div>
+
+            <div class="col-md-2 card-wrapper" data-player="roger_federer">
+                <div class="profile-card">
+                    <img src="./images/federer.jpeg" alt="">
+                    <p>Roger Federer</p>
+                </div>
+            </div>
+
+            <div class="col-md-2 card-wrapper" data-player="serena_williams">
+                <div class="profile-card">
+                    <img src="./images/serena.jpeg" alt="">
+                    <p>Serena Williams</p>
+                </div>
+            </div>
+
+            <div class="col-md-2 card-wrapper" data-player="virat_kohli">
+                <div class="profile-card">
+                    <img src="./images/virat.jpeg" alt="">
+                    <p>Virat Kohli</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- UPLOAD SECTION -->
+        <div class="row justify-content-center mt-5 text-center">
+            <div class="col-md-4">
+                <form action="/file-upload" class="dropzone modern-dropzone" id="dropzone">
+                    <div class="dz-message needsclick">
+                        <img src="./images/upload.png" width="60" height="60" alt="Upload icon"><br>
+                        <span class="note needsclick small">
+                            Drag & Drop image here or click to upload
+                        </span>
+                    </div>
+                </form>
+                <button id="submitBtn" class="btn btn-primary mt-3 px-4">
+                    ⚡ Classify
+                </button>
+            </div>
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-6">
+                <div id="error" class="alert alert-danger text-center fw-bold" role="alert">
+                    ❌ Can't classify image. Classifier was not able to detect face and two eyes properly.
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT -->
+        <div class="row justify-content-center mt-3">
+            <div class="col-md-4" id="resultHolder"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-6" id="divClassTable">
+                <table id="classTable" class="table table-hover rounded shadow-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Probability Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Leonel Messi</td>
+                            <td id="score_lionel_messi"></td>
+                        </tr>
+                        <tr>
+                            <td>Maria Sharapova</td>
+                            <td id="score_maria_sharapova"></td>
+                        </tr>
+                        <tr>
+                            <td>Rodger Federer</td>
+                            <td id="score_roger_federer"></td>
+                        </tr>
+                        <tr>
+                            <td>Serena Williams</td>
+                            <td id="score_serena_williams"></td>
+                        </tr>
+                        <tr>
+                            <td>Virat Kohli</td>
+                            <td id="score_virat_kohli"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./dropzone.min.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
